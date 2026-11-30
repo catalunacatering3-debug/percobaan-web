@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CATALUNA CATERING — Lebih Dari Sekedar Makanan</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Fredoka (Chunky Rounded seperti Logo) & Plus Jakarta Sans (Clean Editorial Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons untuk ikon minimalis & modern -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cobalt: {
+              DEFAULT: '#1D4ED8',
+              dark: '#1E40AF',
+              light: '#EFF6FF',
+              bright: '#2563EB'
+            },
+            offwhite: '#F7F7F5',
+            charcoal: '#141414',
+            muted: '#52525B'
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            'editorial': '0 10px 30px -10px rgba(20, 20, 20, 0.08)',
+            'cobalt-pop': '6px 6px 0px 0px #1D4ED8',
+            'charcoal-pop': '6px 6px 0px 0px #141414',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom styling khusus untuk interaksi halus & slider */
+    body {
+      background-color: #F7F7F5;
+      color: #141414;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Gaya tulisan brand CATALUNA agar terasa chunky & bulat seperti logo */
+    .brand-wordmark {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: -0.03em;
+      line-height: 0.88;
+    }
+
+    /* Custom Range Slider untuk Kalkulator Budget */
+    input[type="range"].cobalt-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      background: #E4E4E7;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].cobalt-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #1D4ED8;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].cobalt-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"].cobalt-slider::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #1D4ED8;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.45);
+      cursor: pointer;
+    }
+
+    /* Animasi marquee halus untuk ticker */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Transisi kartu menu */
+    .menu-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cobalt selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- TOAST / NOTIFICATION BANNER (Pengganti alert() untuk interaksi tombol) -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. NAVBAR MINIMALIS                                                   -->
+  <!-- [EDITABLE]: Ganti link WhatsApp atau teks CTA di bagian ini nanti     -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-offwhite/90 backdrop-blur-md border-b border-charcoal/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Wordmark terinspirasi dari Logo CATALUNA -->
+      <a href="#" class="group inline-flex items-center gap-2 focus:outline-none">
+        <div class="relative flex flex-col">
+          <div class="flex items-start">
+            <span class="brand-wordmark text-2xl sm:text-3xl font-bold text-cobalt tracking-tight">CATALUNA</span>
+            <span class="ml-1 -mt-1 inline-block bg-charcoal text-white text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-full transform rotate-6 group-hover:rotate-12 transition-transform">
+              catering
+            </span>
+          </div>
+          <span class="text-[10px] font-medium text-muted tracking-wide -mt-0.5">lebih dari sekedar makanan</span>
+        </div>
+      </a>
+
+      <!-- Menu Navigasi Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-charcoal/80">
+        <a href="#vibe-menu" class="hover:text-cobalt transition-colors">Vibe & Menu</a>
+        <a href="#use-cases" class="hover:text-cobalt transition-colors">Cocok Buat Apa</a>
+        <a href="#budget-calc" class="hover:text-cobalt transition-colors">Hitung Budget</a>
+        <a href="#faq" class="hover:text-cobalt transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Tombol CTA Pill-Shaped & Mobile Menu Trigger -->
+      <div class="flex items-center gap-3">
+        <button onclick="openContactModal('Konsultasi Umum')" class="inline-flex items-center gap-2 bg-cobalt hover:bg-cobalt-dark text-white text-xs sm:text-sm font-bold px-5 py-2.5 sm:py-3 rounded-full shadow-sm hover:shadow-md transition-all active:scale-95">
+          <span>Let's Talk / Tanya Menu</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Hamburger Mobile -->
+        <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-full border border-charcoal/15 bg-white text-charcoal hover:bg-cobalt hover:text-white transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Dropdown Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-charcoal/10 px-6 py-5 space-y-4">
+      <a href="#vibe-menu" class="mobile-nav-link block text-base font-bold text-charcoal hover:text-cobalt">Vibe & Menu</a>
+      <a href="#use-cases" class="mobile-nav-link block text-base font-bold text-charcoal hover:text-cobalt">Cocok Buat Apa</a>
+      <a href="#budget-calc" class="mobile-nav-link block text-base font-bold text-charcoal hover:text-cobalt">Hitung Budget</a>
+      <a href="#faq" class="mobile-nav-link block text-base font-bold text-charcoal hover:text-cobalt">FAQ</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION SPLIT / EDITORIAL                                     -->
+    <!-- [EDITABLE - DUMMY CONTENT]: Headline, sub-copy, dan foto hero        -->
+    <!-- ===================================================================== -->
+    <section class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          <!-- Kolom Kiri: Copywriting Editorial & Playful -->
+          <div class="lg:col-span-7 space-y-6 sm:space-y-8">
+            <!-- Tagline Pill sesuai Logo -->
+            <div class="inline-flex items-center gap-2.5 bg-white border border-charcoal/15 px-4 py-2 rounded-full shadow-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-cobalt animate-pulse"></span>
+              <span class="text-xs sm:text-sm font-bold text-cobalt tracking-wide">
+                “lebih dari sekedar makanan”
+              </span>
+              <span class="text-xs text-muted border-l border-charcoal/15 pl-2.5">Concept Preview</span>
+            </div>
+
+            <!-- Headline Utama -->
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-charcoal tracking-tight leading-[1.08]">
+              Lebih dari Sekadar Makanan. 
+              <span class="relative inline-block text-cobalt">
+                Bikin Acara Lo
+                <svg class="absolute -bottom-2 left-0 w-full h-3 text-cobalt/25" viewBox="0 0 200 12" fill="none" preserveAspectRatio="none">
+                  <path d="M2 9C50 2 150 2 198 9" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+              </span>
+              Makin Berasa.
+            </h1>
+
+            <!-- Sub-copy DUMMY -->
+            <p class="text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
+              <!-- DUMMY COPY: Ganti deskripsi ini setelah positioning final disepakati partner -->
+              Lupakan konsep catering kaku yang gitu-gitu aja. <strong class="text-charcoal font-semibold">Cataluna Catering</strong> hadir dengan kurasi menu modern, plating estetik, dan rasa yang bikin tamu betah ngobrol—pas buat <em>creative event</em>, makan siang kantor, sampai <em>intimate party</em>.
+            </p>
+
+            <!-- 2 Tombol CTA Utama -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+              <a href="#vibe-menu" class="inline-flex justify-center items-center gap-2.5 bg-cobalt hover:bg-cobalt-dark text-white font-bold text-sm sm:text-base px-7 py-4 rounded-full shadow-charcoal-pop hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all">
+                <span>Intip Menu Dummy</span>
+                <i data-lucide="utensils" class="w-4 h-4"></i>
+              </a>
+              <a href="#budget-calc" class="inline-flex justify-center items-center gap-2.5 bg-white hover:bg-charcoal hover:text-white text-charcoal border-2 border-charcoal font-bold text-sm sm:text-base px-7 py-4 rounded-full transition-all">
+                <i data-lucide="calculator" class="w-4 h-4"></i>
+                <span>Simulasi Budget</span>
+              </a>
+            </div>
+
+            <!-- Quick Highlights / Micro-Proof (Dummy) -->
+            <div class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-muted">
+              <div class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-cobalt"></i>
+                <span>Custom Menu & Dietary Friendly</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-cobalt"></i>
+                <span>Minimal Order Mulai 15 Pax</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-cobalt"></i>
+                <span>Plating Clean & Anti-Norak</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Editorial Visual Showcase -->
+          <div class="lg:col-span-5 relative">
+            <div class="relative rounded-3xl overflow-hidden border-2 border-charcoal bg-white shadow-cobalt-pop">
+              <!-- DUMMY IMAGE: Ganti dengan foto asli masakan Cataluna Catering nantinya -->
+              <img 
+                src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80" 
+                onerror="this.src='https://placehold.co/800x950/1D4ED8/FFFFFF?text=CATALUNA+CATERING'"
+                alt="Modern Catering Platter Cataluna" 
+                class="w-full h-[380px] sm:h-[460px] object-cover"
+              />
+              
+              <!-- Overlay Card di bagian bawah gambar -->
+              <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-4 rounded-2xl border border-charcoal/10 flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-cobalt">Signature Vibe • Dummy</span>
+                  <p class="text-sm font-bold text-charcoal">Modern Sharing & Gourmet Box</p>
+                </div>
+                <span class="bg-cobalt text-white text-xs font-bold px-3 py-1.5 rounded-full shrink-0">
+                  Start 45K/pax
+                </span>
+              </div>
+            </div>
+
+            <!-- Floating Badge terinspirasi gaya bulat logo -->
+            <div class="hidden sm:flex absolute -top-5 -left-5 bg-cobalt text-white w-24 h-24 rounded-full flex-col items-center justify-center text-center p-2 border-2 border-charcoal shadow-md transform -rotate-12">
+              <span class="brand-wordmark text-sm font-bold leading-tight">FRESH</span>
+              <span class="text-[10px] font-medium leading-tight opacity-90">& tidak kaku</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TICKER STRIP (Aksen Culture Anak Muda & Identitas Brand)               -->
+    <!-- ===================================================================== -->
+    <div class="bg-cobalt text-white py-3.5 border-y-2 border-charcoal overflow-hidden select-none">
+      <div class="animate-marquee flex items-center gap-8 text-xs sm:text-sm font-bold tracking-wider uppercase">
+        <span>✦ CATALUNA CATERING</span>
+        <span>•</span>
+        <span>LEBIH DARI SEKEDAR MAKANAN</span>
+        <span>•</span>
+        <span>CURATED RICE BOWLS</span>
+        <span>•</span>
+        <span>GRAZING & SHARING PLATTER</span>
+        <span>•</span>
+        <span>CREATIVE EVENT FUEL</span>
+        <span>•</span>
+        <span>INTIMATE GATHERING</span>
+        <span>•</span>
+        <!-- Duplikat untuk seamless loop -->
+        <span>✦ CATALUNA CATERING</span>
+        <span>•</span>
+        <span>LEBIH DARI SEKEDAR MAKANAN</span>
+        <span>•</span>
+        <span>CURATED RICE BOWLS</span>
+        <span>•</span>
+        <span>GRAZING & SHARING PLATTER</span>
+        <span>•</span>
+        <span>CREATIVE EVENT FUEL</span>
+        <span>•</span>
+        <span>INTIMATE GATHERING</span>
+        <span>•</span>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. INTERACTIVE MENU & VIBE CARDS                                      -->
+    <!-- [EDITABLE - DUMMY DATA]: Daftar menu berada di array `dummyMenus` JS  -->
+    <!-- ===================================================================== -->
+    <section id="vibe-menu" class="py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header Section -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div class="space-y-3 max-w-2xl">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-cobalt bg-cobalt-light px-3.5 py-1.5 rounded-full">
+              01 / Curated Dummy Menu
+            </span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-charcoal tracking-tight">
+              Menu yang Bikin Tamu <span class="text-cobalt">Nambah Lagi.</span>
+            </h2>
+            <p class="text-sm sm:text-base text-muted">
+              *Catatan: Daftar & harga di bawah ini adalah <strong class="text-charcoal">contoh konsep (dummy)</strong> untuk gambaran variasi hidangan Cataluna Catering. Semua bisa disesuaikan nanti.
+            </p>
+          </div>
+
+          <!-- Filter Tabs Interaktif -->
+          <div id="menu-filters" class="flex flex-wrap gap-2">
+            <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border-2 border-charcoal bg-charcoal text-white transition-all">
+              All Menu
+            </button>
+            <button data-filter="rice-box" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border-2 border-charcoal/15 bg-white text-charcoal hover:border-cobalt transition-all">
+              Rice Box & Bowl
+            </button>
+            <button data-filter="platter" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border-2 border-charcoal/15 bg-white text-charcoal hover:border-cobalt transition-all">
+              Platter & Sharing
+            </button>
+            <button data-filter="coffee-snack" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border-2 border-charcoal/15 bg-white text-charcoal hover:border-cobalt transition-all">
+              Coffee & Snack
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid Kartu Menu (Di-render otomatis oleh JavaScript) -->
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Menu cards injected here -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. USE-CASE BENTO GRID ("Buat Acara Apa Aja?")                        -->
+    <!-- [EDITABLE - DUMMY]: Skenario acara modern anak muda & korporat        -->
+    <!-- ===================================================================== -->
+    <section id="use-cases" class="py-20 sm:py-28 bg-white border-y border-charcoal/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto space-y-3 mb-14">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-cobalt bg-cobalt-light px-3.5 py-1.5 rounded-full">
+            02 / Flexible Setup
+          </span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-charcoal tracking-tight">
+            Buat Acara Apa Aja?
+          </h2>
+          <p class="text-sm sm:text-base text-muted">
+            Klik salah satu kartu skenario di bawah untuk lihat gambaran konsep penyajian & kapasitas dummy-nya.
+          </p>
+        </div>
+
+        <!-- Bento Grid Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          
+          <!-- Card 1: Creative & Brand Event (Lebar 7 kolom) -->
+          <div onclick="selectUseCase(0)" id="usecase-0" class="usecase-card cursor-pointer md:col-span-7 rounded-3xl p-7 sm:p-8 border-2 border-cobalt bg-cobalt-light/40 transition-all hover:shadow-cobalt-pop flex flex-col justify-between min-h-[240px]">
+            <div class="flex items-start justify-between gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-cobalt text-white flex items-center justify-center shrink-0">
+                <i data-lucide="sparkles" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-bold bg-white border border-charcoal/15 px-3 py-1 rounded-full text-charcoal">
+                20 – 250 Pax
+              </span>
+            </div>
+            <div class="mt-6 space-y-2">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-charcoal">Creative & Brand Event</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Cocok buat <em>product launch</em>, <em>pop-up store</em>, <em>workshop</em>, atau <em>gallery exhibition</em>. Sajian <em>bite-sized</em> & <em>grazing table</em> yang gampang dimakan sambil <em>networking</em>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: Office Lunch & Team Day (Lebar 5 kolom) -->
+          <div onclick="selectUseCase(1)" id="usecase-1" class="usecase-card cursor-pointer md:col-span-5 rounded-3xl p-7 sm:p-8 border-2 border-charcoal/15 bg-offwhite hover:border-cobalt transition-all hover:shadow-cobalt-pop flex flex-col justify-between min-h-[240px]">
+            <div class="flex items-start justify-between gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-charcoal text-white flex items-center justify-center shrink-0">
+                <i data-lucide="briefcase" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-bold bg-white border border-charcoal/15 px-3 py-1 rounded-full text-charcoal">
+                15 – 150 Pax
+              </span>
+            </div>
+            <div class="mt-6 space-y-2">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-charcoal">Office Lunch & Team Day</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                <em>Upgrade</em> makan siang kantor dari nasi kotak biasa ke <em>curated gourmet bowl</em> dengan <em>packaging</em> rapi dan anti-tumpah.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3: Intimate Party & Gathering (Lebar 5 kolom) -->
+          <div onclick="selectUseCase(2)" id="usecase-2" class="usecase-card cursor-pointer md:col-span-5 rounded-3xl p-7 sm:p-8 border-2 border-charcoal/15 bg-offwhite hover:border-cobalt transition-all hover:shadow-cobalt-pop flex flex-col justify-between min-h-[240px]">
+            <div class="flex items-start justify-between gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-charcoal text-white flex items-center justify-center shrink-0">
+                <i data-lucide="party-popper" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-bold bg-white border border-charcoal/15 px-3 py-1 rounded-full text-charcoal">
+                15 – 80 Pax
+              </span>
+            </div>
+            <div class="mt-6 space-y-2">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-charcoal">Intimate Party & Gathering</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Ulang tahun, <em>bridal shower</em>, <em>housewarming</em>, atau kumpul komunitas di villa/rumah tanpa perlu repot masak & beres-beres.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 4: Modern Intimate Wedding (Lebar 7 kolom) -->
+          <div onclick="selectUseCase(3)" id="usecase-3" class="usecase-card cursor-pointer md:col-span-7 rounded-3xl p-7 sm:p-8 border-2 border-charcoal/15 bg-offwhite hover:border-cobalt transition-all hover:shadow-cobalt-pop flex flex-col justify-between min-h-[240px]">
+            <div class="flex items-start justify-between gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-cobalt text-white flex items-center justify-center shrink-0">
+                <i data-lucide="heart" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-bold bg-white border border-charcoal/15 px-3 py-1 rounded-full text-charcoal">
+                50 – 300 Pax
+              </span>
+            </div>
+            <div class="mt-6 space-y-2">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-charcoal">Modern Intimate Wedding</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Konsep <em>wedding</em> atau <em>engagement</em> anak muda yang hangat & personal. Tata meja estetik tanpa dekorasi berlebihan, fokus pada kualitas rasa & keramahan tim.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Detail Preview Bar Interaktif saat kartu diklik -->
+        <div id="usecase-detail-box" class="mt-6 bg-charcoal text-white rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-cobalt bg-white px-2.5 py-0.5 rounded-full">Gambaran Setup Dummy</span>
+              <span id="uc-badge" class="text-xs text-white/70 font-medium">Creative & Brand Event</span>
+            </div>
+            <h4 id="uc-title" class="text-lg sm:text-xl font-bold">Rekomendasi Sajian: Finger Food Platter + Iced Signature Drink Bar</h4>
+            <p id="uc-desc" class="text-xs sm:text-sm text-white/75">Termasuk peralatan saji minimalis warna monokrom/cobalt, label menu akrilik modern, dan 2 staff standby selama acara.</p>
+          </div>
+          <button onclick="openContactModal('Tanya Paket Acara')" class="shrink-0 bg-cobalt hover:bg-cobalt-bright text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-full transition-colors">
+            Diskusi Konsep Ini →
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. INTERACTIVE BUDGET ESTIMATOR (MINI CALCULATOR)                     -->
+    <!-- [EDITABLE - DUMMY PRICING]: Harga per pax bisa diubah di bagian JS    -->
+    <!-- ===================================================================== -->
+    <section id="budget-calc" class="py-20 sm:py-28">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="bg-white rounded-[2rem] border-2 border-charcoal shadow-cobalt-pop p-6 sm:p-10 lg:p-12">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-charcoal/10">
+            <div>
+              <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-cobalt bg-cobalt-light px-3 py-1 rounded-full mb-2">
+                03 / Interactive Simulator
+              </span>
+              <h2 class="text-2xl sm:text-4xl font-extrabold text-charcoal tracking-tight">
+                Simulasi Estimasi Budget
+              </h2>
+            </div>
+            <span class="text-xs font-semibold text-muted bg-offwhite px-3.5 py-2 rounded-xl border border-charcoal/10">
+              *Angka simulasi dummy untuk gambaran awal
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pt-8 items-center">
+            
+            <!-- Kontrol Kiri: Slider & Tipe Sajian -->
+            <div class="lg:col-span-7 space-y-8">
+              
+              <!-- Slider Jumlah Tamu -->
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <label for="pax-slider" class="text-sm sm:text-base font-bold text-charcoal">
+                    1. Perkiraan Jumlah Tamu (Pax)
+                  </label>
+                  <div class="bg-cobalt text-white font-display font-bold text-lg sm:text-xl px-4 py-1 rounded-full">
+                    <span id="pax-value">50</span> Pax
+                  </div>
+                </div>
+                <input type="range" id="pax-slider" min="15" max="300" step="5" value="50" class="cobalt-slider" />
+                <div class="flex justify-between text-xs font-semibold text-muted">
+                  <span>15 Pax (Intimate)</span>
+                  <span>150 Pax</span>
+                  <span>300 Pax (Big Event)</span>
+                </div>
+              </div>
+
+              <!-- Pilihan Tipe Sajian -->
+              <div class="space-y-3">
+                <span class="block text-sm sm:text-base font-bold text-charcoal">
+                  2. Pilih Gaya Penyajian
+                </span>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="service-type-group">
+                  
+                  <button type="button" data-price="55000" data-name="Casual Drop-off (Box / Tray)" class="service-btn active text-left p-4 rounded-2xl border-2 border-cobalt bg-cobalt-light/50 transition-all">
+                    <div class="text-xs font-extrabold text-cobalt uppercase">Drop-Off</div>
+                    <div class="text-sm font-bold text-charcoal mt-0.5">Casual Box / Tray</div>
+                    <div class="text-xs text-muted mt-1">~Rp 55rb / pax</div>
+                  </button>
+
+                  <button type="button" data-price="85000" data-name="Stylish Platter & Grazing" class="service-btn text-left p-4 rounded-2xl border-2 border-charcoal/15 bg-offwhite hover:border-cobalt transition-all">
+                    <div class="text-xs font-extrabold text-muted uppercase">Platter</div>
+                    <div class="text-sm font-bold text-charcoal mt-0.5">Stylish Sharing</div>
+                    <div class="text-xs text-muted mt-1">~Rp 85rb / pax</div>
+                  </button>
+
+                  <button type="button" data-price="125000" data-name="Full Setup + Service Crew" class="service-btn text-left p-4 rounded-2xl border-2 border-charcoal/15 bg-offwhite hover:border-cobalt transition-all">
+                    <div class="text-xs font-extrabold text-muted uppercase">Full Setup</div>
+                    <div class="text-sm font-bold text-charcoal mt-0.5">Buffet + Crew</div>
+                    <div class="text-xs text-muted mt-1">~Rp 125rb / pax</div>
+                  </button>
+
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Output Kanan: Ringkasan Estimasi -->
+            <div class="lg:col-span-5 bg-offwhite rounded-3xl p-6 sm:p-7 border border-charcoal/15 space-y-5">
+              <div class="space-y-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-muted">Estimasi Total (Dummy)</span>
+                <div id="total-estimate" class="font-display text-3xl sm:text-4xl font-bold text-cobalt tracking-tight">
+                  Rp 2.750.000
+                </div>
+                <p id="estimate-breakdown" class="text-xs text-muted font-medium">
+                  50 pax × Casual Drop-off (Box / Tray)
+                </p>
+              </div>
+
+              <div class="border-t border-charcoal/10 pt-4 space-y-2 text-xs text-charcoal/80">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-cobalt"></i>
+                  <span>Sudah termasuk peralatan makan eco-friendly</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-cobalt"></i>
+                  <span>Bisa request menu vegetarian / no-spicy</span>
+                </div>
+              </div>
+
+              <button onclick="sendSimulationToModal()" class="w-full inline-flex justify-center items-center gap-2 bg-charcoal hover:bg-cobalt text-white font-bold text-sm py-3.5 px-5 rounded-full transition-colors">
+                <span>Kunci Estimasi & Tanya Partner</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. PREVIEW MOCKUP / PROCESS STRIP ("Still Cooking...") & FAQ          -->
+    <!-- ===================================================================== -->
+    <section class="py-16 sm:py-24 bg-white border-t border-charcoal/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+        
+        <!-- Banner "Still Cooking..." untuk Presentasi ke Partner -->
+        <div class="bg-cobalt text-white rounded-[2rem] p-8 sm:p-12 border-2 border-charcoal shadow-charcoal-pop relative overflow-hidden">
+          <div class="max-w-3xl space-y-4 relative z-10">
+            <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+              <i data-lucide="flame" class="w-4 h-4"></i>
+              <span>Still Cooking • Early Concept Preview</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              Website ini adalah gambaran awal arah visual & pengalaman Cataluna Catering.
+            </h2>
+            <p class="text-sm sm:text-base text-white/85 leading-relaxed">
+              Seluruh daftar menu, foto, dan harga simulasi di halaman ini bersifat fleksibel dan akan disesuaikan seiring finalisasi dapur produksi & R&D menu kita.
+            </p>
+          </div>
+
+          <!-- 3 Langkah Simpel Cara Kerja -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mt-8 pt-8 border-t border-white/20">
+            <div class="bg-white/10 rounded-2xl p-5 backdrop-blur-sm">
+              <span class="font-display text-2xl font-bold text-white/90">01.</span>
+              <h3 class="text-base sm:text-lg font-bold mt-1">Ngobrolin Konsep</h3>
+              <p class="text-xs sm:text-sm text-white/80 mt-1">Ceritain jenis acara, jumlah tamu, dan vibe yang lo mau tanpa ribet.</p>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-5 backdrop-blur-sm">
+              <span class="font-display text-2xl font-bold text-white/90">02.</span>
+              <h3 class="text-base sm:text-lg font-bold mt-1">Trial & Custom Menu</h3>
+              <p class="text-xs sm:text-sm text-white/80 mt-1">Sesuaikan pilihan lauk, tingkat pedas, sampai gaya packaging atau plating.</p>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-5 backdrop-blur-sm">
+              <span class="font-display text-2xl font-bold text-white/90">03.</span>
+              <h3 class="text-base sm:text-lg font-bold mt-1">Hari-H Beres</h3>
+              <p class="text-xs sm:text-sm text-white/80 mt-1">Makanan datang tepat waktu, hangat, estetik, dan siap bikin tamu puas.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Akordeon Singkat -->
+        <div id="faq" class="max-w-3xl mx-auto">
+          <div class="text-center space-y-2 mb-10">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-cobalt bg-cobalt-light px-3.5 py-1.5 rounded-full">
+              04 / Quick FAQ
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-charcoal">
+              Pertanyaan yang Sering Muncul
+            </h2>
+          </div>
+
+          <div class="space-y-3" id="faq-container">
+            <!-- FAQ Item 1 -->
+            <div class="faq-item border border-charcoal/15 rounded-2xl bg-offwhite overflow-hidden">
+              <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-charcoal hover:text-cobalt transition-colors">
+                <span>Minimal pemesanan di Cataluna Catering berapa pax?</span>
+                <i data-lucide="chevron-down" class="w-5 h-5 shrink-0 transition-transform duration-200"></i>
+              </button>
+              <div class="faq-content hidden px-6 pb-5 text-xs sm:text-sm text-muted leading-relaxed">
+                <!-- DUMMY ANSWER -->
+                Untuk paket Rice Box & Sharing Platter mulai dari <strong>15 pax</strong> saja. Sedangkan untuk konsep Full Setup / Prasmanan modern minimal mulai dari <strong>40 pax</strong>.
+              </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="faq-item border border-charcoal/15 rounded-2xl bg-offwhite overflow-hidden">
+              <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-charcoal hover:text-cobalt transition-colors">
+                <span>Bisa custom menu di luar daftar yang ada?</span>
+                <i data-lucide="chevron-down" class="w-5 h-5 shrink-0 transition-transform duration-200"></i>
+              </button>
+              <div class="faq-content hidden px-6 pb-5 text-xs sm:text-sm text-muted leading-relaxed">
+                <!-- DUMMY ANSWER -->
+                Bisa banget! Sesuai tagline kami <em>“lebih dari sekedar makanan”</em>, menu bisa dikurasi ulang mengikuti tema acara, budget per pax, atau kebutuhan khusus seperti menu non-pedas dan vegetarian.
+              </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="faq-item border border-charcoal/15 rounded-2xl bg-offwhite overflow-hidden">
+              <button class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-charcoal hover:text-cobalt transition-colors">
+                <span>Area pengiriman mencakup mana saja?</span>
+                <i data-lucide="chevron-down" class="w-5 h-5 shrink-0 transition-transform duration-200"></i>
+              </button>
+              <div class="faq-content hidden px-6 pb-5 text-xs sm:text-sm text-muted leading-relaxed">
+                <!-- DUMMY ANSWER: Ganti kota/area operasional sesuai lokasi dapurmu nanti -->
+                [Placeholder Area Layanan: Jabodetabek / Bandung & sekitarnya]. Pengiriman menggunakan armada khusus agar makanan tetap terjaga suhu dan tampilannya.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 7. FOOTER CLEAN & BOLD                                                -->
+  <!-- [EDITABLE - DUMMY]: Ganti nomor WA, handle IG, dan kota operasional    -->
+  <!-- ===================================================================== -->
+  <footer class="bg-charcoal text-white pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10 pb-12 border-b border-white/15">
+        <div class="space-y-3 max-w-md">
+          <div class="inline-flex items-start">
+            <span class="brand-wordmark text-3xl sm:text-4xl font-bold text-white">CATALUNA</span>
+            <span class="ml-1.5 -mt-1 bg-cobalt text-white text-xs font-bold px-2.5 py-0.5 rounded-full transform rotate-6">
+              catering
+            </span>
+          </div>
+          <p class="text-sm text-white/70">
+            <span class="text-white font-semibold">“lebih dari sekedar makanan”</span> — Catering modern dengan rasa jujur dan visual estetik untuk generasi baru.
+          </p>
+        </div>
+
+        <!-- Kontak Dummy -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+          <button onclick="openContactModal('Chat WhatsApp')" class="inline-flex justify-center items-center gap-2.5 bg-cobalt hover:bg-cobalt-bright text-white font-bold text-sm px-6 py-3.5 rounded-full transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>WhatsApp: +62 812-0000-0000 (Dummy)</span>
+          </button>
+          <a href="#vibe-menu" onclick="showToast('Link Instagram @catalunacatering (Placeholder) siap dihubungkan!')" class="inline-flex justify-center items-center gap-2.5 bg-white/10 hover:bg-white/20 text-white font-bold text-sm px-6 py-3.5 rounded-full transition-colors">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+            <span>@catalunacatering</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+        <p>© 2026 Cataluna Catering. Concept & Prototype Preview.</p>
+        <p>Operational Area: [Placeholder Kota/Area] • Open for Collaboration</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL INTERAKTIF "LET'S TALK / SIMULASI" (Pengganti alert/form statis)-->
+  <!-- ===================================================================== -->
+  <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-md rounded-3xl border-2 border-charcoal shadow-cobalt-pop p-6 sm:p-8 relative animate-fadeIn">
+      <button onclick="closeContactModal()" aria-label="Tutup" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-offwhite hover:bg-charcoal hover:text-white flex items-center justify-center transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-cobalt bg-cobalt-light px-3 py-1 rounded-full mb-2">
+        Quick Inquiry • Preview Mode
+      </span>
+      <h3 id="modal-title" class="text-2xl font-extrabold text-charcoal">Ngobrol Bareng Cataluna</h3>
+      <p class="text-xs sm:text-sm text-muted mt-1">
+        Isi simulasi singkat ini untuk melihat format pesan otomatis ke tim Cataluna Catering.
+      </p>
+
+      <form id="inquiry-form" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-charcoal mb-1">Nama / Brand / Kantor</label>
+          <input type="text" id="input-name" placeholder="Contoh: Raka — Studio Kreatif" required class="w-full px-4 py-2.5 rounded-xl border border-charcoal/20 bg-offwhite text-sm focus:outline-none focus:border-cobalt" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-charcoal mb-1">Jenis Acara</label>
+          <input type="text" id="input-event" value="Creative Event / Gathering" class="w-full px-4 py-2.5 rounded-xl border border-charcoal/20 bg-offwhite text-sm focus:outline-none focus:border-cobalt" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-charcoal mb-1">Catatan / Estimasi</label>
+          <textarea id="input-notes" rows="3" class="w-full px-4 py-2.5 rounded-xl border border-charcoal/20 bg-offwhite text-sm focus:outline-none focus:border-cobalt">Halo Cataluna! Mau tanya-tanya paket menu untuk sekitar 50 pax.</textarea>
+        </div>
+        <button type="submit" class="w-full bg-cobalt hover:bg-cobalt-dark text-white font-bold text-sm py-3.5 rounded-full transition-colors">
+          Simulasikan Kirim Pesan
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: DATA DUMMY, FILTER MENU, KALKULATOR & INTERAKSI           -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. DATA MENU DUMMY (Mudah diedit saat daftar menu asli sudah fix)
+    const dummyMenus = [
+      {
+        id: 1,
+        name: "Smoked Brisket & Garlic Butter Rice",
+        category: "rice-box",
+        categoryLabel: "Rice Box & Bowl",
+        badge: "Best Seller",
+        price: "Rp 58.000 / pax",
+        desc: "Daging sapi asap empuk dengan nasi mentega bawang putih, telur onsen, dan sambal matah segar.",
+        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 2,
+        name: "Cataluna Signature Grazing Platter",
+        category: "platter",
+        categoryLabel: "Platter & Sharing",
+        badge: "Crowd Pleaser",
+        price: "Rp 450.000 / platter",
+        desc: "Kombinasi artisan sliders, truffle fries, chicken karaage, dan 3 saus homemade untuk 8-10 orang.",
+        img: "https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 3,
+        name: "Crispy Chicken Nanban Bowl",
+        category: "rice-box",
+        categoryLabel: "Rice Box & Bowl",
+        badge: "Office Favorite",
+        price: "Rp 45.000 / pax",
+        desc: "Ayam goreng renyah siram saus nanban manis-asam khas Jepang dengan tartar yuzu dan slaw.",
+        img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 4,
+        name: "Artisan Mini Croissant & Cold Brew Set",
+        category: "coffee-snack",
+        categoryLabel: "Coffee & Snack",
+        badge: "Workshop Fuel",
+        price: "Rp 42.000 / pax",
+        desc: "Pilihan mini butter croissant / pain au chocolat ditemani botol es kopi susu gula aren atau matcha.",
+        img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 5,
+        name: "Taco & Nachos Fiesta Bar",
+        category: "platter",
+        categoryLabel: "Platter & Sharing",
+        badge: "Party Vibe",
+        price: "Rp 75.000 / pax",
+        desc: "Interactive taco station dengan pulled chicken, beef barbacoa, guacamole, pico de gallo, dan tortilla.",
+        img: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 6,
+        name: "Burnt Cheesecake Bites & Fruit Tart",
+        category: "coffee-snack",
+        categoryLabel: "Coffee & Snack",
+        badge: "Sweet Ending",
+        price: "Rp 38.000 / pax",
+        desc: "Dessert platter manis yang pas buat coffee break sore atau penutup acara intimate gathering.",
+        img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=700&q=80"
+      }
+    ];
+
+    // 2. DATA USE-CASE INTERAKTIF
+    const useCaseDetails = [
+      {
+        badge: "Creative & Brand Event",
+        title: "Rekomendasi Sajian: Finger Food Platter + Iced Signature Drink Bar",
+        desc: "Termasuk peralatan saji minimalis warna monokrom/cobalt, label menu akrilik modern, dan 2 staff standby selama acara."
+      },
+      {
+        badge: "Office Lunch & Team Day",
+        title: "Rekomendasi Sajian: Gourmet Rice Bowl + Eco-Friendly Cutlery",
+        desc: "Pengiriman terjadwal sebelum jam makan siang, kemasan rapi bertuliskan nama/varian menu agar pembagian ke tim super cepat."
+      },
+      {
+        badge: "Intimate Party & Gathering",
+        title: "Rekomendasi Sajian: Grazing Table + Sharing Main Course",
+        desc: "Setup meja estetik langsung di lokasi acara (rumah/villa/rooftop) lengkap dengan piring saji dan peralatan makan."
+      },
+      {
+        badge: "Modern Intimate Wedding",
+        title: "Rekomendasi Sajian: Curated Buffet + Live Carving / Coffee Stall",
+        desc: "Sesi food tasting khusus untuk calon pengantin & keluarga, layout prasmanan clean tanpa kain rumbai jadul."
+      }
+    ];
+
+    // Render Menu Grid
+    function renderMenus(filter = 'all') {
+      const grid = document.getElementById('menu-grid');
+      const filtered = filter === 'all' 
+        ? dummyMenus 
+        : dummyMenus.filter(item => item.category === filter);
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="menu-card bg-white rounded-3xl border-2 border-charcoal/10 hover:border-cobalt overflow-hidden shadow-editorial flex flex-col justify-between">
+          <div>
+            <div class="relative h-52 overflow-hidden bg-offwhite">
+              <img 
+                src="${item.img}" 
+                onerror="this.src='https://placehold.co/600x400/1D4ED8/FFFFFF?text=CATALUNA+MENU'"
+                alt="${item.name}" 
+                class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+              />
+              <span class="absolute top-3.5 left-3.5 bg-cobalt text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-sm">
+                ${item.badge}
+              </span>
+              <span class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm text-charcoal text-xs font-extrabold px-3 py-1 rounded-full border border-charcoal/10">
+                ${item.price}
+              </span>
+            </div>
+            <div class="p-6 space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-muted">${item.categoryLabel}</div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-charcoal leading-snug">${item.name}</h3>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">${item.desc}</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-2">
+            <button onclick="openContactModal('Tanya Menu: ${item.name}')" class="w-full py-2.5 px-4 rounded-full border border-charcoal/20 hover:bg-cobalt hover:text-white hover:border-cobalt text-xs font-bold text-charcoal transition-colors flex items-center justify-center gap-1.5">
+              <span>Masukkan ke Wishlist</span>
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    // Filter Buttons Event
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-charcoal', 'text-white', 'border-charcoal');
+          b.classList.add('bg-white', 'text-charcoal', 'border-charcoal/15');
+        });
+        btn.classList.remove('bg-white', 'text-charcoal', 'border-charcoal/15');
+        btn.classList.add('bg-charcoal', 'text-white', 'border-charcoal');
+        renderMenus(btn.dataset.filter);
+      });
+    });
+
+    // Use Case Interactive Selection
+    function selectUseCase(index) {
+      document.querySelectorAll('.usecase-card').forEach((card, idx) => {
+        if (idx === index) {
+          card.classList.remove('border-charcoal/15', 'bg-offwhite');
+          card.classList.add('border-cobalt', 'bg-cobalt-light/40');
+        } else {
+          card.classList.remove('border-cobalt', 'bg-cobalt-light/40');
+          card.classList.add('border-charcoal/15', 'bg-offwhite');
+        }
+      });
+
+      const data = useCaseDetails[index];
+      document.getElementById('uc-badge').textContent = data.badge;
+      document.getElementById('uc-title').textContent = data.title;
+      document.getElementById('uc-desc').textContent = data.desc;
+    }
+
+    // Budget Estimator Logic
+    let currentPax = 50;
+    let currentUnitPrice = 55000;
+    let currentServiceName = "Casual Drop-off (Box / Tray)";
+
+    const paxSlider = document.getElementById('pax-slider');
+    const paxValueEl = document.getElementById('pax-value');
+    const totalEstimateEl = document.getElementById('total-estimate');
+    const breakdownEl = document.getElementById('estimate-breakdown');
+
+    function updateCalculator() {
+      const total = currentPax * currentUnitPrice;
+      paxValueEl.textContent = currentPax;
+      totalEstimateEl.textContent = 'Rp ' + total.toLocaleString('id-ID');
+      breakdownEl.textContent = `${currentPax} pax × ${currentServiceName}`;
+    }
+
+    paxSlider.addEventListener('input', (e) => {
+      currentPax = parseInt(e.target.value, 10);
+      updateCalculator();
+    });
+
+    document.querySelectorAll('.service-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.service-btn').forEach(b => {
+          b.classList.remove('border-cobalt', 'bg-cobalt-light/50');
+          b.classList.add('border-charcoal/15', 'bg-offwhite');
+          b.querySelector('div').classList.remove('text-cobalt');
+          b.querySelector('div').classList.add('text-muted');
+        });
+
+        btn.classList.remove('border-charcoal/15', 'bg-offwhite');
+        btn.classList.add('border-cobalt', 'bg-cobalt-light/50');
+        btn.querySelector('div').classList.remove('text-muted');
+        btn.querySelector('div').classList.add('text-cobalt');
+
+        currentUnitPrice = parseInt(btn.dataset.price, 10);
+        currentServiceName = btn.dataset.name;
+        updateCalculator();
+      });
+    });
+
+    function sendSimulationToModal() {
+      const totalText = totalEstimateEl.textContent;
+      openContactModal('Simulasi Budget Cataluna');
+      document.getElementById('input-notes').value = 
+        `Halo Cataluna Catering! Saya coba simulasi di web:\n• Jumlah: ${currentPax} pax\n• Gaya Sajian: ${currentServiceName}\n• Estimasi Awal: ${totalText}\nBoleh diskusi opsi menunya?`;
+    }
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const content = trigger.nextElementSibling;
+        const icon = trigger.querySelector('i');
+        const isOpen = !content.classList.contains('hidden');
+
+        // Tutup semua item lain agar rapi
+        document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+        document.querySelectorAll('.faq-trigger i').forEach(i => i.style.transform = 'rotate(0deg)');
+
+        if (!isOpen) {
+          content.classList.remove('hidden');
+          icon.style.transform = 'rotate(180deg)';
+        }
+      });
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Modal & Toast Functions
+    const modal = document.getElementById('contact-modal');
+    function openContactModal(contextTitle = 'Ngobrol Bareng Cataluna') {
+      document.getElementById('modal-title').textContent = contextTitle;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeContactModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeContactModal();
+    });
+
+    document.getElementById('inquiry-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      closeContactModal();
+      showToast('Simulasi pesan berhasil dibuat! Nanti langsung terhubung ke WhatsApp Cataluna.');
+    });
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-charcoal text-white text-xs sm:text-sm font-semibold px-5 py-3.5 rounded-2xl shadow-lg border border-white/15 flex items-center gap-3 max-w-sm';
+      toast.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-cobalt shrink-0"></span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    // Inisialisasi awal saat halaman selesai dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMenus('all');
+      updateCalculator();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
